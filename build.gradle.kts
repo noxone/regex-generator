@@ -1,6 +1,4 @@
 import io.gitlab.arturbosch.detekt.Detekt
-import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlugin
-import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootExtension
 
 group = "org.olafneumann.regexgenerator"
 version = "1.0-SNAPSHOT"
@@ -96,9 +94,3 @@ detekt {
 tasks.withType(Detekt::class.java).configureEach {
     jvmTarget = "17"
 }
-
-// https://kotlinlang.org/docs/js-project-setup.html#installing-npm-dependencies-with-ignore-scripts-by-default
-plugins.withType<YarnPlugin> {
-    rootProject.the<YarnRootExtension>().ignoreScripts = false
-}
-
