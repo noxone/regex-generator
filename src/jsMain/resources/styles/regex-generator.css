@@ -25,14 +25,22 @@ h1, h2, h3, h4, h5, h6, label, small {
   user-select: none;
 }
 
-h5 i {
+.rg-icon {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  vertical-align: -0.125em;
+  pointer-events: none;
+}
+
+h5 .rg-icon {
   margin-left: 0.4em;
   display: inline-block;
   transition-property: transform;
   transition-duration: 0.2s;
 }
 
-.rg-upside-down i {
+.rg-upside-down .rg-icon {
   transform: rotate(180deg);
 }
 

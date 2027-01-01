@@ -14,7 +14,7 @@ class PXShare(
 ) {
     private val divShareLink = HtmlHelper.getElementById<HTMLDivElement>(HtmlView.ID_TEXT_SHARE_LINK)
     private val buttonShareLink = HtmlHelper.getElementById<HTMLButtonElement>(HtmlView.ID_BUTTON_SHARE_LINK)
-    private val imageShareElement = buttonShareLink.firstElementChild!!
+    private val shareIcon = buttonShareLink.querySelector("use")!!
 
     init {
         buttonShareLink.onclick = { controller.onShareButtonClick { showCheckMark() } }
@@ -33,8 +33,8 @@ class PXShare(
     }
 
     private fun showCheckMark(show: Boolean = true) {
-        imageShareElement.classList.toggle(CLASS_ICON_COPY, !show)
-        imageShareElement.classList.toggle(CLASS_ICON_CHECK, show)
+        val icon = if (show) "clipboard2-check" else "clipboard2"
+        shareIcon.setAttribute("href", "images/icons.svg#$icon")
         if (show) {
             window.setTimeout({ showCheckMark(false) }, ANIMATION_DURATION)
         }
@@ -45,9 +45,6 @@ class PXShare(
     }
 
     companion object {
-        private const val CLASS_ICON_COPY = "bi-clipboard2"
-        private const val CLASS_ICON_CHECK = "bi-clipboard2-check"
-
         private const val ANIMATION_DURATION = 2000
     }
 }

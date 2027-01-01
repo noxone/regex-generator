@@ -9,7 +9,6 @@ import kotlinx.html.button
 import kotlinx.html.div
 import kotlinx.html.dom.create
 import kotlinx.html.em
-import kotlinx.html.i
 import kotlinx.html.id
 import kotlinx.html.injector.CustomCapture
 import kotlinx.html.injector.InjectByClassName
@@ -38,6 +37,7 @@ import org.olafneumann.regex.generator.ui.utils.DoubleWorkPrevention
 import org.olafneumann.regex.generator.ui.utils.HtmlHelper
 import org.olafneumann.regex.generator.ui.utils.MouseCapture
 import org.olafneumann.regex.generator.ui.utils.gButton
+import org.olafneumann.regex.generator.ui.utils.icon
 import org.olafneumann.regex.generator.utils.center
 import org.w3c.dom.HTMLButtonElement
 import org.w3c.dom.HTMLElement
@@ -180,7 +180,7 @@ internal class P4CapturingGroups(
                                 "text-secondary rg-btn-rename",
                                 "Rename Capturing Group${capturingGroup.name?.let { " '$it'" } ?: ""}",
                                 { onRenameCapturingGroup(capturingGroup, elements.renameButton) }
-                            ) { i(classes = "bi bi-input-cursor-text") }
+                            ) { icon("input-cursor-text") }
                             gButton(
                                 "text-secondary text-nowrap rg-btn-quantifiers",
                                 "Adjust quantifier",
@@ -190,12 +190,12 @@ internal class P4CapturingGroups(
                                 "text-secondary text-nowrap rg-btn-flags d-none",
                                 "Set flags",
                                 { showFlagsPopover(element = elements.flagsButton) }
-                            ) { i(classes = "bi bi-flag-fill") }
+                            ) { icon("flag-fill") }
                             gButton(
                                 "text-danger",
                                 "Delete capturing group${capturingGroup.name?.let { " '$it'" } ?: ""}",
                                 { removeCapturingGroup(capturingGroup) }
-                            ) { i(classes = "bi bi-trash") }
+                            ) { icon("trash") }
                         }
 
                         onMouseMoveFunction = highlighter.onMouseMoveFunction

@@ -2,7 +2,6 @@ package org.olafneumann.regex.generator.ui.parts
 
 import kotlinx.html.ButtonType
 import kotlinx.html.button
-import kotlinx.html.i
 import kotlinx.html.id
 import org.olafneumann.regex.generator.js.jQuery
 import org.olafneumann.regex.generator.ui.HtmlView
@@ -11,6 +10,7 @@ import org.olafneumann.regex.generator.ui.model.DisplayModel
 import org.olafneumann.regex.generator.ui.utils.HtmlHelper
 import org.olafneumann.regex.generator.ui.utils.TimerController
 import org.olafneumann.regex.generator.ui.utils.UserInputDelayer
+import org.olafneumann.regex.generator.ui.utils.icon
 import org.w3c.dom.HTMLDivElement
 import org.w3c.dom.HTMLInputElement
 import org.w3c.dom.HTMLSpanElement
@@ -25,7 +25,8 @@ class P1UserInput(
     rightCaptionElement = {
         button(classes = "btn btn-link btn-sm", type = ButtonType.button) {
             id = "rg_button_show_help"
-            i(classes = "bi bi-question-circle")
+            attributes["aria-label"] = "Show user guide"
+            icon("question-circle")
         }
     }
 ) {
