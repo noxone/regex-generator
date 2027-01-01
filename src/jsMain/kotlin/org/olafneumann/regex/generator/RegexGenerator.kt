@@ -12,7 +12,7 @@ const val FEATURE_FLAG_PATTERN_CASE_MODIFIER = true
 private const val CLARITY_DELAY = 2000
 
 fun main() {
-    window.onload = { initRegexGenerator() }
+    document.addEventListener("DOMContentLoaded", { initRegexGenerator() })
 }
 
 /* the caught exception is generic to really catch all exceptions */
