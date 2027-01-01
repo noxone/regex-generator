@@ -1,5 +1,6 @@
 package org.olafneumann.regex.generator.ui.components
 
+import kotlinx.browser.window
 import org.olafneumann.regex.generator.js.asJQuery
 import org.olafneumann.regex.generator.ui.model.DisplayModel
 import org.olafneumann.regex.generator.ui.utils.HtmlHelper
@@ -9,7 +10,7 @@ import kotlin.js.json
 class LoadingIndicator {
     companion object {
         private const val ID_DIV_LOADING = "rg_loading"
-        private const val ANIMATION_DURATION = 800
+        private const val FADE_DURATION_MS = 150
     }
 
     private val ctnLoading: HTMLDivElement = HtmlHelper.getElementById(ID_DIV_LOADING)
@@ -28,7 +29,11 @@ class LoadingIndicator {
     }
 
     private fun hideLoading() {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            ctnLoading.remove()
+            return
+        }
         ctnLoading.asJQuery()
-            .fadeOut(json("duration" to ANIMATION_DURATION, "complete" to { ctnLoading.asJQuery().remove() }))
+            .fadeOut(json("duration" to FADE_DURATION_MS, "complete" to { ctnLoading.remove() }))
     }
 }

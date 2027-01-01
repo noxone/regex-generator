@@ -203,9 +203,16 @@ class P2MatchPresenter(
 
     private fun animateResultDisplaySize(rowElements: List<HTMLDivElement>) {
         val newHeight = "${computeMatchPresenterAreaHeight(rowElements)}px"
+        // Set the initial layout before the loading overlay fades.
+        if (rowContainer.style.height.isEmpty()) {
+            rowContainer.style.height = newHeight
+            return
+        }
         val jqRowContainer = jQuery(rowContainer)
         jqRowContainer.stop()
-        jqRowContainer.animate(json("height" to newHeight), duration = 350)
+        if (rowContainer.style.height != newHeight) {
+            jqRowContainer.animate(json("height" to newHeight), duration = 350)
+        }
     }
 
     private fun computeMatchPresenterAreaHeight(rowElements: List<HTMLDivElement>): Int =
