@@ -8,6 +8,7 @@ import org.olafneumann.regex.generator.js.asJQuery
 import org.olafneumann.regex.generator.ui.utils.HtmlHelper
 import org.olafneumann.regex.generator.ui.utils.icon
 import org.w3c.dom.HTMLElement
+import kotlin.js.json
 
 abstract class NumberedExpandablePart(
     elementId: String,
@@ -38,7 +39,9 @@ abstract class NumberedExpandablePart(
             }
 
         if (!initialStateOpen) {
-            toggleVisibility(open = false)
+            contentElement.asJQuery().hide()
+            headingElement.classList.add("rg-upside-down")
+            numberElement.asJQuery().css(collapsedMargins)
         }
     }
 
@@ -53,12 +56,13 @@ abstract class NumberedExpandablePart(
         } else {
             contentElement.asJQuery().slideUp()
             headingElement.classList.toggle("rg-upside-down", true)
-            numberElement.asJQuery().animate("margin-top" to "-0.32em", "margin-bottom" to "-1em")
+            numberElement.asJQuery().animate(collapsedMargins)
         }
     }
 
 
     companion object {
+        private val collapsedMargins = json("margin-top" to "-0.32em", "margin-bottom" to "-1em")
         private fun getOpenLinkId(number: Int): String = "rg_link_open_$number"
     }
 }
