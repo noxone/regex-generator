@@ -1,9 +1,9 @@
 [versions]
 kotlin = "2.5.0"
 detekt = "1.23.8"
+driver-js = "0.9.8"
 
 [libraries]
-driver-js = { group = "npm", name = "driver.js", version = "0.9.8" }
 kotlinx-html = { group = "org.jetbrains.kotlinx", name = "kotlinx-html", version = "0.12.0" }
 kotlin-extension = { group = "org.jetbrains", name = "kotlin-extensions", version = "1.0.1-pre.156-kotlin-1.5.0" }
 kotlin-multiplatform-diff = { group = "io.github.petertrr", name = "kotlin-multiplatform-diff", version = "1.4.0" }

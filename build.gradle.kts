@@ -22,7 +22,7 @@ kotlin {
             implementation(libs.kotlinx.html)
             implementation(kotlin("stdlib-js"))
             implementation(libs.kotlin.multiplatform.diff)
-            implementation(npm("driver.js", "0.9.8"))
+            npm("driver.js", libs.versions.driver.js.get())
         }
         jsTest.dependencies {
             implementation(kotlin("test"))
