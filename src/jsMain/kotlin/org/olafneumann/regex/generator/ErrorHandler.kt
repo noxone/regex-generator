@@ -1,13 +1,12 @@
 package org.olafneumann.regex.generator
 
-import io.ktor.http.encodeURLParameter
-import io.ktor.http.encodeURLPath
 import kotlinx.browser.document
 import kotlinx.browser.window
 import kotlinx.html.js.a
 import kotlinx.html.js.p
 import kotlinx.html.js.pre
 import org.olafneumann.regex.generator.js.copyToClipboard
+import org.olafneumann.regex.generator.js.encodeURIComponent
 import org.olafneumann.regex.generator.ui.components.Button
 import org.olafneumann.regex.generator.ui.components.createModal
 import org.w3c.dom.ErrorEvent
@@ -64,18 +63,15 @@ If applicable, add screenshots to help explain your problem.
 Add any other context about the problem here.
 """*/
 
+internal fun issueUrl(report: String) =
+    "https://github.com/noxone/regex-generator/issues/new" +
+        "?labels=JavaScript&template=bug_report.md&title=JavaScript-error:&body=${encodeURIComponent(report)}"
+
 fun showErrorMessage(throwable: Throwable) {
     val textToCopy = getErrorReportingText(throwable)
     createModal(
         title = "Houston, we have a problem!",
         buttons = listOf(
-            /*Button(title = "Create issue", colorClass = "warning") {
-                window.open(
-                    url = "https://github.com/noxone/regex-generator/issues/new" +
-                            "?&labels=JavaScript&template=bug_report.md&title=JavaScript-error:&body=" +
-                            getErrorReportingText(throwable).encodeURLParameter(true),
-                )
-            },*/
             Button(title = "Copy text", colorClass = "secondary") { copyToClipboard(textToCopy) },
             Button(title = "Close") { hide() }
         ),
@@ -86,9 +82,7 @@ fun showErrorMessage(throwable: Throwable) {
         p {
             +"Please open an "
             a {
-                href = "https://github.com/noxone/regex-generator/issues/new" +
-                        "?&labels=JavaScript&template=bug_report.md&title=JavaScript-error:&body"+
-                        textToCopy.encodeURLParameter(spaceToPlus = true)
+                href = issueUrl(textToCopy)
                 target = "_blank"
                 rel = "noopener"
                 +"issue"
