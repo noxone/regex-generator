@@ -1,6 +1,5 @@
 package org.olafneumann.regex.generator.ui.parts
 
-import org.olafneumann.regex.generator.js.Prism
 import org.olafneumann.regex.generator.ui.model.DisplayModel
 import org.olafneumann.regex.generator.output.CodeGenerator
 import org.olafneumann.regex.generator.output.CodeGeneratorOptions
@@ -39,7 +38,6 @@ class P6LanguageDisplay(
 
         CodeGenerator.all
             .forEach { languageDisplays[it]?.setSnippet(it.generateCode(currentPattern, model.codeGeneratorOptions)) }
-        Prism.highlightAll()
     }
 
     private var options: CodeGeneratorOptions
